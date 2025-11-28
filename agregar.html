@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar Producto - Inventario</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="home.html">
+                <i class="bi bi-box"></i> Inventario
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="productos.html">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="agregar.html">Agregar Producto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reportes.html">Reportes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="configuracion.html">Configuración</a></li>
+                </ul>
+
+                <button id="logout-btn" class="btn btn-danger">
+                    <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- espacio para que el contenido no quede tapado -->
+    <div style="height: 70px;"></div>
+
+
+    <!-- ================= PROTECCIÓN DE SESIÓN ================= -->
+    <script>
+        const usuario = localStorage.getItem("usuario_activo");
+
+        if (!usuario) {
+            window.location.href = "index.html"; 
+        }
+    </script>
+
+
+    <!-- ================= CONTENIDO ================= -->
+
+    <header class="text-center mb-4">
+        <h1>Sistema de Gestión de Inventario</h1>
+    </header>
+
+    <div class="container" id="main-app"> 
+        <main>
+            <section id="agregar" class="active">
+                <h2>Agregar Nuevo Producto</h2>
+
+                <form id="form-agregar" class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" id="nombre" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Categoría</label>
+                        <select id="categoria" class="form-select" required>
+                            <option value="">Seleccione</option>
+                            <option value="cat1">Categoría A</option>
+                            <option value="cat2">Categoría B</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Cantidad</label>
+                        <input type="number" id="cantidad" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Precio</label>
+                        <input type="number" step="0.01" id="precio" class="form-control" required>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-success">Agregar Producto</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+        
+        <aside class="mt-4">
+            <h3>Instrucciones</h3>
+            <p>Complete todos los campos para registrar un nuevo producto en el inventario.</p>
+        </aside>
+    </div>
+
+    <footer class="text-center mt-5 mb-3 text-muted">
+        © 2025 Sistema de Inventario Web
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+

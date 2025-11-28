@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - Sistema de Inventario</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <!-- ================= PROTECCIÓN DE SESIÓN ================= -->
+    <script>
+        const usuario = localStorage.getItem("usuario_activo");
+        if (!usuario) {
+            window.location.href = "index.html";
+        }
+    </script>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="home.html">
+                <i class="bi bi-box"></i> Inventario
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="productos.html">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="agregar.html">Agregar Producto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reportes.html">Reportes</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="configuracion.html">Configuración</a></li>
+                </ul>
+
+                <button id="logout-btn" class="btn btn-danger">
+                    <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- espacio para que el contenido no quede tapado -->
+    <div style="height: 70px;"></div>
+
+    <!-- ================= CONTENIDO ================= -->
+    <div class="container mt-4" id="main-app"> 
+        <main>
+            <section id="configuracion" class="active">
+                <h2>Configuración del Sistema</h2>
+
+                <!-- Gestión de Usuarios -->
+                <article class="config-item mt-3">
+                    <h4>Gestión de Usuarios</h4>
+                    <button id="btn-agregar-usuario" class="btn btn-outline-primary btn-sm">+ Agregar Usuario</button>
+                    <ul id="lista-usuarios" class="user-list mt-2"></ul>
+                </article>
+
+                <!-- Cambiar Contraseña -->
+                <article class="config-item mt-4">
+                    <h4>Cambiar Contraseña</h4>
+                    <form id="form-cambiar-pass" class="row g-2">
+                        <div class="col-12">
+                            <input type="password" id="nueva-pass" class="form-control form-control-sm" placeholder="Nueva Contraseña" required>
+                        </div>
+                        <div class="col-12">
+                            <input type="password" id="confirmar-pass" class="form-control form-control-sm" placeholder="Confirmar Contraseña" required>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-warning btn-sm">Actualizar</button>
+                        </div>
+                    </form>
+                </article>
+
+                <!-- Opciones Adicionales -->
+                <article class="config-item mt-4">
+                    <h4>Opciones</h4>
+                    <div class="form-check">
+                        <input type="checkbox" id="notif-bajo-stock" class="form-check-input">
+                        <label class="form-check-label">Notificar Bajo Stock</label>
+                    </div>
+                    <button id="btn-limpiar-datos" class="btn btn-danger btn-sm mt-2">Limpiar Todo el Inventario</button>
+                </article>
+            </section>
+        </main>
+        
+        <aside class="mt-4">
+            <h3>Ajustes</h3>
+            <p>Funciones administrativas exclusivas para organizar y controlar el sistema.</p>
+        </aside>
+    </div>
+
+    <footer class="text-center mt-5 mb-3 text-muted">
+        © 2025 Sistema de Inventario Web
+    </footer>
+
+    <!-- ================= MODAL NUEVO USUARIO ================= -->
+    <div class="modal fade" id="modalAgregarUsuario" tabindex="-1">
+        <div class="modal-dialog modal-sm">
+            <form id="form-nuevo-usuario">
+                <div class="modal-content">
+                    <div class="modal-header bg-success text-white">
+                        <h5 class="modal-title">Nuevo Usuario</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Usuario</label>
+                            <input type="text" id="nuevo-usuario" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contraseña</label>
+                            <input type="password" id="nueva-contraseña" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-success">Crear</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof cargarConfiguracion === 'function') {
+                cargarConfiguracion();
+            }
+        });
+    </script>
+
+</body>
+</html>
